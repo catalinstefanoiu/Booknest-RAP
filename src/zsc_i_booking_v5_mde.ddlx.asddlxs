@@ -1,0 +1,91 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+    typeNamePlural: 'Hotel Bookings',
+    typeName: 'Hotel Booking',
+    title: { type: #STANDARD, value: 'booking_id'},
+    description: { type: #STANDARD, value: 'status'}
+}
+
+annotate view ZSC_I_BOOKING_V5 with
+{
+  @UI.facet: [
+    {
+      label: 'General Information',
+      type: #COLLECTION,
+      id: 'GeneralInfo',
+      position: 10
+    },
+    {
+      label: 'Booking Details',
+      type: #IDENTIFICATION_REFERENCE,
+      parentId: 'GeneralInfo'
+    },
+    {
+      label: 'Dates',
+      purpose: #STANDARD,
+      position: 20,
+      type: #FIELDGROUP_REFERENCE,
+      parentId: 'GeneralInfo',
+      targetQualifier: 'DatesGroup'
+    },
+    {
+      label: 'Price Information',
+      purpose: #STANDARD,
+      position: 30,
+      type: #FIELDGROUP_REFERENCE,
+      parentId: 'GeneralInfo',
+      targetQualifier: 'PriceGroup'
+    },
+    {
+      label: 'Customer Information',
+      type: #IDENTIFICATION_REFERENCE,
+      position: 40,
+      targetElement: '_Customer'
+    },
+    {
+      label: 'Hotel Information',
+      type: #IDENTIFICATION_REFERENCE,
+      position: 50,
+      targetElement: '_Hotel'
+    },
+    {
+      label: 'Booking Details',
+      type: #LINEITEM_REFERENCE,
+      position: 60,
+      targetElement: '_BookingDetails'
+    }
+  ]
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.selectionField: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  booking_id;
+
+  @UI.lineItem: [{ position: 15 }]
+  @UI.identification: [{ position: 15 }]
+  customer_id;
+
+  @UI.lineItem: [{ position: 16 }]
+  @UI.identification: [{ position: 16 }]
+  hotel_id;
+
+  @UI.lineItem: [{ position: 20 }]
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{qualifier: 'DatesGroup', position: 10}]
+  check_in;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.fieldGroup: [{qualifier: 'DatesGroup', position: 20}]
+  check_out;
+
+  @UI.lineItem: [{ position: 40 }]
+  @UI.fieldGroup: [{qualifier: 'PriceGroup', position: 10}]
+  total_price;
+
+  @UI.fieldGroup: [{qualifier: 'PriceGroup', position: 20}]
+  currency;
+
+  @UI.lineItem: [{ position: 50 }]
+  @UI.identification: [{ position: 50 }]
+  status;
+}

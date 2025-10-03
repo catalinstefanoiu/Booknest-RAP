@@ -1,0 +1,55 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+    typeNamePlural: 'Room Types',
+    typeName: 'Room Type',
+    title: { type: #STANDARD, value: 'name'},
+    description: { type: #STANDARD, value: 'room_type_id'}
+}
+
+annotate view ZSC_I_ROOM_TYPE_V5 with
+{
+  @UI.facet: [
+    {
+      label: 'Room Type Information',
+      type: #COLLECTION,
+      id: 'RoomTypeInfo',
+      position: 10
+    },
+    {
+      label: 'Basic Details',
+      type: #IDENTIFICATION_REFERENCE,
+      parentId: 'RoomTypeInfo'
+    },
+    {
+      label: 'Related Rooms',
+      type: #LINEITEM_REFERENCE,
+      position: 20,
+      targetElement: '_Rooms'
+    }
+  ]
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  room_type_id;
+
+  @UI.lineItem: [{ position: 20 }]
+  @UI.identification: [{ position: 20 }]
+  name;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.identification: [{ position: 30 }]
+  capacity;
+  
+  @UI.lineItem: [{ position: 40 }]
+  @UI.identification: [{ position: 40 }]
+  @EndUserText.label: 'Price per Night'
+  price_per_night;
+  
+  @UI.lineItem: [{ position: 50 }]
+  @UI.identification: [{ position: 50 }]
+  @EndUserText.label: 'Currency'
+  @Consumption.valueHelpDefinition: [
+    { entity: { name: 'I_Currency', element: 'Currency' } }
+  ]
+  currency;
+}

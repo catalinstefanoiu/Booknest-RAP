@@ -1,0 +1,162 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo: {
+    typeNamePlural: 'Room Bookings',
+    typeName: 'Room Booking',
+    title: { 
+        type: #STANDARD, 
+        value: 'RoomType'
+    },
+    description: { 
+        type: #STANDARD, 
+        value: 'RoomNumber'
+    },
+    typeImageUrl: 'sap-icon://room'
+}
+
+annotate view ZSC_C_BOOKDET_V5 with
+{
+  @UI.facet: [
+    {
+      id: 'HeaderRoomCount',
+      purpose: #HEADER,
+      type: #DATAPOINT_REFERENCE,
+      position: 10,
+      targetQualifier: 'RoomCount'
+    },
+    {
+      id: 'HeaderRoomType',
+      purpose: #HEADER,
+      type: #DATAPOINT_REFERENCE,
+      position: 20,
+      targetQualifier: 'RoomTypeInfo'
+    },
+    {
+      label: 'Room Booking Information',
+      type: #COLLECTION,
+      id: 'RoomBookingInfo',
+      position: 10
+    },
+    {
+      label: 'Basic Details',
+      type: #IDENTIFICATION_REFERENCE,
+      parentId: 'RoomBookingInfo',
+      position: 10
+    },
+    {
+      label: 'Room Configuration',
+      purpose: #STANDARD,
+      position: 20,
+      type: #FIELDGROUP_REFERENCE,
+      parentId: 'RoomBookingInfo',
+      targetQualifier: 'RoomGroup'
+    }
+  ]
+
+  @UI.lineItem: [{ 
+      position: 10,
+      importance: #LOW,
+      label: 'Detail ID'
+  }]
+  @UI.identification: [{ 
+      position: 10,
+      label: 'Booking Detail ID'
+  }]
+  @EndUserText.label: 'Detail ID'
+  booking_details_id;
+
+  @UI.hidden: true
+  booking_id;
+
+  @UI.hidden: true
+  room_type_id;
+
+  @UI.lineItem: [{ 
+      position: 20,
+      importance: #HIGH,
+      label: 'Room Category',
+      iconUrl: 'sap-icon://bed'
+  }]
+  @UI.fieldGroup: [{
+      qualifier: 'RoomGroup', 
+      position: 10,
+      label: 'Room Type',
+      iconUrl: 'sap-icon://bed'
+  }]
+  @UI.dataPoint: { 
+      qualifier: 'RoomTypeInfo',
+      title: 'Room Category'
+  }
+  @EndUserText.label: 'Room Type'
+  RoomType;
+
+  @UI.lineItem: [{ 
+      position: 30,
+      importance: #HIGH,
+      label: 'Room No.',
+      iconUrl: 'sap-icon://numbered-text'
+  }]
+  @UI.fieldGroup: [{
+      qualifier: 'RoomGroup', 
+      position: 20,
+      label: 'Room Number',
+      iconUrl: 'sap-icon://numbered-text'
+  }]
+  @UI.textArrangement: #TEXT_ONLY
+  @Consumption.valueHelpDefinition: [{ 
+    entity: { 
+      name: 'ZSC_VH_ROOM_SELECTION', 
+      element: 'room_id' 
+    },
+    additionalBinding: [
+      { 
+          localElement: 'hotel_id', 
+          element: 'hotel_id', 
+          usage: #FILTER 
+      }
+    ],
+    useForValidation: true
+  }]
+  @EndUserText.label: 'Room'
+  room_id;
+
+  @UI.lineItem: [{ 
+      position: 40,
+      importance: #HIGH,
+      label: 'Quantity',
+      iconUrl: 'sap-icon://number-sign'
+  }]
+  @UI.fieldGroup: [{
+      qualifier: 'RoomGroup', 
+      position: 30,
+      label: 'Number of Rooms',
+      iconUrl: 'sap-icon://number-sign'
+  }]
+  @UI.dataPoint: { 
+      qualifier: 'RoomCount',
+      title: 'Rooms Booked',
+      visualization: #NUMBER
+  }
+  @EndUserText.label: 'Room Count'
+  room_count;
+
+  @UI.hidden: true
+  hotel_id;
+
+  @UI.hidden: true
+  created_by;
+
+  @UI.hidden: true
+  created_at;
+
+  @UI.hidden: true
+  last_changed_by;
+
+  @UI.hidden: true
+  last_changed_at;
+
+  @UI.hidden: true
+  local_last_changed_at;
+  
+  @UI.hidden: true
+  RoomNumber;
+}

@@ -1,0 +1,322 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo: {
+    typeNamePlural: 'Hotel Bookings',
+    typeName: 'Hotel Booking',
+    title: { 
+        type: #STANDARD, 
+        value: 'booking_id'
+    },
+    description: { 
+        type: #STANDARD, 
+        value: 'CustomerName'
+    },
+    typeImageUrl: 'sap-icon://bed'
+}
+
+annotate view ZSC_C_BOOKING_V5 with
+{
+  @UI.facet: [
+    // ========================================
+    // HEADER DATAPOINTS
+    // ========================================
+    {
+      id: 'HeaderStatus',
+      purpose: #HEADER,
+      type: #DATAPOINT_REFERENCE,
+      position: 10,
+      targetQualifier: 'BookingStatus'
+    },
+    {
+      id: 'HeaderPrice',
+      purpose: #HEADER,
+      type: #DATAPOINT_REFERENCE,
+      position: 20,
+      targetQualifier: 'TotalPrice'
+    },
+    {
+      id: 'HeaderCheckIn',
+      purpose: #HEADER,
+      type: #DATAPOINT_REFERENCE,
+      position: 30,
+      targetQualifier: 'CheckInDate'
+    },
+    {
+      id: 'HeaderCheckOut',              // ✨ THIS WAS MISSING!
+      purpose: #HEADER,
+      type: #DATAPOINT_REFERENCE,
+      position: 40,
+      targetQualifier: 'CheckOutDate'    // ✨ Links to dataPoint below
+    },
+    // ========================================
+    // CONTENT SECTIONS
+    // ========================================
+    {
+      id: 'BookingOverview',
+      label: 'Booking Overview',
+      type: #COLLECTION,
+      position: 10
+    },
+    {
+      id: 'BasicInfo',
+      label: 'Basic Information',
+      type: #IDENTIFICATION_REFERENCE,
+      parentId: 'BookingOverview',
+      position: 10
+    },
+    {
+      id: 'GuestHotel',
+      label: 'Guest & Hotel',
+      purpose: #STANDARD,
+      position: 20,
+      type: #FIELDGROUP_REFERENCE,
+      parentId: 'BookingOverview',
+      targetQualifier: 'GuestHotelGroup'
+    },
+    {
+      id: 'StayPeriod',
+      label: 'Stay Period',
+      purpose: #STANDARD,
+      position: 30,
+      type: #FIELDGROUP_REFERENCE,
+      parentId: 'BookingOverview',
+      targetQualifier: 'DatesGroup'
+    },
+    {
+      id: 'PaymentInfo',
+      label: 'Payment Information',
+      purpose: #STANDARD,
+      position: 40,
+      type: #FIELDGROUP_REFERENCE,
+      parentId: 'BookingOverview',
+      targetQualifier: 'PriceGroup'
+    },
+    {
+      id: 'RoomDetails',
+      label: 'Booking Details',
+      type: #LINEITEM_REFERENCE,
+      position: 50,
+      targetElement: '_BookingDetails'
+    }
+  ]
+
+  // ========================================
+  // BOOKING ID
+  // ========================================
+  @UI.lineItem: [{ 
+      position: 10,
+      importance: #HIGH
+  }]
+  @UI.selectionField: [{ position: 10 }]
+  @UI.identification: [{ 
+      position: 10,
+      label: 'Booking Number'
+  }]
+  @EndUserText.label: 'Booking ID'
+  booking_id;
+
+  // ========================================
+  // CUSTOMER
+  // ========================================
+  @UI.lineItem: [{ 
+      position: 15,
+      importance: #HIGH,
+      label: 'Guest'
+  }]
+  @UI.fieldGroup: [{
+      qualifier: 'GuestHotelGroup', 
+      position: 10,
+      label: 'Guest Name'
+  }]
+  @UI.textArrangement: #TEXT_ONLY
+  @Consumption.valueHelpDefinition: [
+    {
+      entity: {
+        name: 'ZSC_C_CUSTOMER_V5',
+        element: 'customer_id'
+      },
+      additionalBinding: [
+        {
+          localElement: 'customer_id',
+          element: 'customer_id'
+        }
+      ],
+      useForValidation: true
+    }
+  ]
+  @EndUserText.label: 'Customer'
+  customer_id;
+
+  // ========================================
+  // HOTEL
+  // ========================================
+  @UI.lineItem: [{ 
+      position: 16,
+      importance: #HIGH,
+      label: 'Hotel'
+  }]
+  @UI.fieldGroup: [{
+      qualifier: 'GuestHotelGroup', 
+      position: 20,
+      label: 'Hotel Name'
+  }]
+  @UI.textArrangement: #TEXT_ONLY
+  @Consumption.valueHelpDefinition: [
+    {
+      entity: {
+        name: 'ZSC_C_HOTEL_V5',
+        element: 'hotel_id'
+      },
+      additionalBinding: [
+        {
+          localElement: 'hotel_id',
+          element: 'hotel_id'
+        }
+      ],
+      useForValidation: true
+    }
+  ]
+  @EndUserText.label: 'Hotel'
+  hotel_id;
+
+  // ========================================
+  // CHECK-IN DATE
+  // ========================================
+  @UI.lineItem: [{ 
+      position: 20,
+      importance: #HIGH,
+      label: 'Check-in'
+  }]
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{
+      qualifier: 'DatesGroup', 
+      position: 10,
+      label: 'Arrival Date'
+  }]
+  @UI.dataPoint: { 
+      qualifier: 'CheckInDate',
+      title: 'Check-in'
+  }
+  @EndUserText.label: 'Check-in Date'
+  check_in;
+
+  // ========================================
+  // CHECK-OUT DATE (WITH DATAPOINT!)
+  // ========================================
+  @UI.lineItem: [{ 
+      position: 30,
+      importance: #HIGH,
+      label: 'Check-out'
+  }]
+  @UI.fieldGroup: [{
+      qualifier: 'DatesGroup', 
+      position: 20,
+      label: 'Departure Date'
+  }]
+  @UI.dataPoint: {                    
+      qualifier: 'CheckOutDate',      // ✨ Must match facet targetQualifier
+      title: 'Check-out'              // ✨ This shows in header
+  }
+  @EndUserText.label: 'Check-out Date'
+  check_out;
+
+  // ========================================
+  // TOTAL PRICE
+  // ========================================
+  @UI.lineItem: [{ 
+      position: 40,
+      importance: #HIGH,
+      label: 'Total Price'
+  }]
+  @UI.fieldGroup: [{
+      qualifier: 'PriceGroup', 
+      position: 10,
+      label: 'Total Amount'
+  }]
+  @UI.dataPoint: { 
+      qualifier: 'TotalPrice',
+      title: 'Total Amount',
+      visualization: #NUMBER
+  }
+  @EndUserText.label: 'Total Price'
+  total_price;
+
+  // ========================================
+  // CURRENCY
+  // ========================================
+  @UI.fieldGroup: [{
+      qualifier: 'PriceGroup', 
+      position: 20,
+      label: 'Currency'
+  }]
+  @Consumption.valueHelpDefinition: [
+    {
+      entity: {
+        name: 'I_Currency',
+        element: 'Currency'
+      },
+      useForValidation: true
+    }
+  ]
+  @EndUserText.label: 'Currency'
+  currency;
+
+  // ========================================
+  // STATUS
+  // ========================================
+  @UI.lineItem: [{ 
+      position: 50, 
+      criticality: 'StatusCriticality',
+      criticalityRepresentation: #WITH_ICON,
+      importance: #HIGH,
+      label: 'Status'
+  }]
+  @UI.identification: [{ 
+      position: 50,
+      label: 'Booking Status'
+  }]
+  @UI.selectionField: [{ position: 30 }]
+  @UI.dataPoint: { 
+      qualifier: 'BookingStatus',
+      title: 'Status',
+      criticality: 'StatusCriticality',
+      criticalityRepresentation: #WITH_ICON
+  }
+  @Consumption.valueHelpDefinition: [
+    {
+      entity: {
+        name: 'ZSC_I_STATUS_V5',
+        element: 'StatusId'
+      },
+      useForValidation: true
+    }
+  ]
+  @EndUserText.label: 'Status'
+  status;
+
+  // ========================================
+  // HIDDEN FIELDS
+  // ========================================
+  @UI.hidden: true
+  StatusCriticality;
+
+  @UI.hidden: true
+  created_by;
+
+  @UI.hidden: true
+  created_at;
+
+  @UI.hidden: true
+  last_changed_by;
+
+  @UI.hidden: true
+  last_changed_at;
+
+  @UI.hidden: true
+  local_last_changed_at;
+
+  @UI.hidden: true
+  CustomerName;
+
+  @UI.hidden: true
+  HotelName;
+}

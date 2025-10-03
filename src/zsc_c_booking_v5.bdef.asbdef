@@ -1,0 +1,30 @@
+projection;
+strict(2);
+use draft;
+
+define behavior for ZSC_C_BOOKING_V5 alias BookingProjection
+use etag
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Resume;
+  use action Activate;
+  use action Discard;
+  use action Prepare;
+
+  use association _BookingDetails { create; with draft; }
+  // use association _Hotel { create; with draft; }
+}
+
+define behavior for ZSC_C_BOOKDET_V5 alias BookingDetailProjection
+use etag
+{
+
+  use update;
+  use delete;
+
+  use association _Booking { with draft; }
+}

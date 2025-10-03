@@ -1,0 +1,28 @@
+managed implementation in class ZSC_BP_I_HOTEL_V5 unique;
+strict(2);
+with draft;
+
+define behavior for ZSC_I_HOTEL_V5 alias Hotel
+persistent table zsc_hotel_v5
+draft table ZSC_D_HOTEL_V5
+lock master
+total etag last_changed_at
+authorization master ( instance )
+etag master local_last_changed_at
+early numbering
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly ) hotel_id;
+  field ( readonly ) local_last_changed_at, last_changed_at, created_at, created_by;
+
+  draft action Edit;
+  draft action Resume;
+  draft action Activate optimized;
+  draft action Discard;
+  draft determine action Prepare;
+
+  mapping for zsc_hotel_v5 corresponding;
+}

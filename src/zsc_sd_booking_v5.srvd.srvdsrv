@@ -1,0 +1,9 @@
+@EndUserText.label: 'Hotel Booking Service V5'
+define service ZSC_SD_BOOKING_V5 {
+  expose ZSC_C_BOOKING_V5   as HotelBooking;
+  expose ZSC_C_BOOKDET_V5   as BookingDetail;
+  expose ZSC_I_CUSTOMER_V5  as Customer;
+  expose ZSC_C_HOTEL_V5     as Hotel;
+  expose ZSC_I_ROOM_TYPE_V5 as RoomType;
+  expose ZSC_I_ROOM_V5      as Room;
+}

@@ -1,0 +1,55 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+    typeNamePlural: 'Customers',
+    typeName: 'Customer',
+    title: { type: #STANDARD, value: 'first_name'},
+    description: { type: #STANDARD, value: 'last_name'}
+}
+
+annotate view ZSC_I_CUSTOMER_V5 with
+{
+  @UI.facet: [
+    {
+      label: 'Customer Information',
+      type: #COLLECTION,
+      id: 'CustomerInfo',
+      position: 10
+    },
+    {
+      label: 'Personal Details',
+      type: #IDENTIFICATION_REFERENCE,
+      parentId: 'CustomerInfo'
+    },
+    {
+      label: 'Contact Information',
+      purpose: #STANDARD,
+      position: 20,
+      type: #FIELDGROUP_REFERENCE,
+      parentId: 'CustomerInfo',
+      targetQualifier: 'ContactGroup'
+    }
+  ]
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  customer_id;
+
+  @UI.lineItem: [{ position: 20 }]
+  @UI.identification: [{ position: 20 }]
+  first_name;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.identification: [{ position: 30 }]
+  last_name;
+
+  @UI.lineItem: [{ position: 40 }]
+  @UI.fieldGroup: [{qualifier: 'ContactGroup', position: 10}]
+  email;
+
+  @UI.lineItem: [{ position: 50 }]
+  @UI.fieldGroup: [{qualifier: 'ContactGroup', position: 20}]
+  phone;
+
+  @UI.fieldGroup: [{qualifier: 'ContactGroup', position: 30}]
+  address;
+}

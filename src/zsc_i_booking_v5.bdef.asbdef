@@ -1,0 +1,127 @@
+managed implementation in class ZSC_BP_I_BOOKING_V5 unique;
+strict(2);
+with draft;
+with cross associations;
+
+define behavior for ZSC_I_BOOKING_V5 alias Booking
+persistent table zsc_booking_v5
+draft table ZSC_D_BOOKING_V5
+lock master
+total etag last_changed_at
+authorization master ( instance )
+etag master local_last_changed_at
+early numbering  // AM ADAUGAT ASTA!
+{
+  create;
+  update;
+  delete;
+  association _BookingDetails { create; with draft; }
+  // association _Hotel { create; with draft; }
+
+  field ( readonly ) booking_id;  // ȘTERS numbering: managed
+  field ( readonly ) local_last_changed_at, last_changed_at, StatusCriticality;
+  field ( readonly ) total_price;
+
+
+  draft action Edit;
+  draft action Resume;
+  draft action Activate optimized;
+  draft action Discard;
+  draft determine action Prepare;
+
+
+  determination calculateTotalPrice on modify {
+    field check_in, check_out;
+    create;
+  }
+
+  side effects
+  {
+    field check_in affects field total_price;
+    field check_out affects field total_price;
+    field hotel_id affects field total_price;
+  }
+
+//  side effects
+//  {
+//    field _BookingDetails affects field total_price;
+//  }
+
+
+
+
+validation validateDates on save { field check_in, check_out; }
+// validation validatePrice on save { field total_price; create; }
+validation validateCustomerHotel on save { field customer_id, hotel_id; }
+validation validateStatus on save { field status; create; update; }
+validation validateRoomAvailability on save { field check_in, check_out; }
+validation validateCurrency on save { field currency; create; }
+determination setDefaultStatus on save { create; }
+
+
+ mapping for zsc_booking_v5
+  {
+    booking_id = booking_id;
+    customer_id = customer_id;
+    hotel_id = hotel_id;
+    check_in = check_in;
+    check_out = check_out;
+    total_price = total_price;
+    currency = currency;
+    status = status;
+    created_by = created_by;
+    created_at = created_at;
+    last_changed_by = last_changed_by;
+    last_changed_at = last_changed_at;
+    local_last_changed_at = local_last_changed_at;
+  }
+}
+
+
+define behavior for ZSC_I_BOOKDET_V5 alias BookingDetail
+// implementation in class ZSC_BP_I_BOOKDET_V5 unique
+persistent table zsc_bookdet_v5
+draft table ZSC_D_BOOKDET_V5
+lock dependent by _Booking
+authorization dependent by _Booking
+etag master local_last_changed_at
+early numbering
+{
+
+  update;
+  delete;
+  association _Booking { with draft; }
+
+  field ( readonly ) booking_id, local_last_changed_at;
+  field ( readonly ) booking_details_id;
+  // field ( readonly ) room_count;
+
+//   determination calculateTotalPrice on modify {
+//    field room_type_id, room_count;
+//    create;
+//  }
+
+determination setRoomTypeFromRoom on modify { field room_id; }
+determination setDefaultRoomCount on modify { create; }
+determination calculateDetailPrice on modify {
+    field room_type_id;
+    field room_count;
+    create;
+    delete;
+  }
+  determination calculatePriceOnRoomChange on modify { field room_id; }
+
+side effects
+  {
+
+    field room_id affects field room_type_id, field _Booking.total_price;
+    field room_type_id affects field _Booking.total_price;
+    field room_count affects field _Booking.total_price;
+
+
+  }
+
+
+
+  mapping for zsc_bookdet_v5 corresponding;
+}

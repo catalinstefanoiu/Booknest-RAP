@@ -1,0 +1,80 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo: {
+    typeNamePlural: 'Hotels',
+    typeName: 'Hotel',
+    title: { type: #STANDARD, value: 'hotel_name'},
+    description: { type: #STANDARD, value: 'city'}
+}
+
+annotate view ZSC_C_HOTEL_V5 with
+{
+  @UI.facet: [
+    {
+      label: 'Hotel Information',
+      type: #COLLECTION,
+      id: 'HotelInfo',
+      position: 10
+    },
+    {
+      label: 'Basic Details',
+      type: #IDENTIFICATION_REFERENCE,
+      parentId: 'HotelInfo'
+    },
+    {
+      label: 'Location',
+      purpose: #STANDARD,
+      position: 20,
+      type: #FIELDGROUP_REFERENCE,
+      parentId: 'HotelInfo',
+      targetQualifier: 'LocationGroup'
+    },
+    {
+      label: 'Additional Info',
+      purpose: #STANDARD,
+      position: 30,
+      type: #FIELDGROUP_REFERENCE,
+      parentId: 'HotelInfo',
+      targetQualifier: 'InfoGroup'
+    },
+    {
+     label: 'Hotel Rooms',
+     type: #LINEITEM_REFERENCE,
+     position: 40,
+     targetElement: '_Rooms'
+    }
+  ]
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  @EndUserText.label: 'Hotel ID'
+  hotel_id;
+
+  @UI.lineItem: [{ position: 20 }]
+  @UI.identification: [{ position: 20 }]
+  @EndUserText.label: 'Hotel Name'
+  hotel_name;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.fieldGroup: [{qualifier: 'LocationGroup', position: 10}]
+  @EndUserText.label: 'Address'
+  address;
+
+  @UI.lineItem: [{ position: 40 }]
+  @UI.fieldGroup: [{qualifier: 'LocationGroup', position: 20}]
+  @EndUserText.label: 'City'
+  city;
+
+  @UI.lineItem: [{ position: 50 }]
+  @UI.fieldGroup: [{qualifier: 'LocationGroup', position: 30}]
+  @EndUserText.label: 'Country'
+  country;
+
+  @UI.lineItem: [{ position: 60 }]
+  @UI.fieldGroup: [{qualifier: 'InfoGroup', position: 10}]
+  @EndUserText.label: 'Rating'
+  rating;
+
+  @UI.fieldGroup: [{qualifier: 'InfoGroup', position: 20}]
+  @EndUserText.label: 'Amenities'
+  amenities;
+}

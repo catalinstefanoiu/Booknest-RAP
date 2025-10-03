@@ -1,0 +1,44 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+    typeNamePlural: 'Rooms',
+    typeName: 'Room',
+    title: { type: #STANDARD, value: 'room_number'},
+    description: { type: #STANDARD, value: 'room_type_id'}
+}
+
+annotate view ZSC_I_ROOM_V5 with
+{
+  @UI.facet: [
+    {
+      label: 'Room Information',
+      type: #IDENTIFICATION_REFERENCE,
+      position: 10
+    },
+    {
+      label: 'Room Type Details',
+      type: #IDENTIFICATION_REFERENCE,
+      position: 20,
+      targetElement: '_RoomType'
+    }
+  ]
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  room_id;
+
+  @UI.lineItem: [{ position: 20 }]
+  @UI.identification: [{ position: 20 }]
+  room_number;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.identification: [{ position: 30 }]
+  hotel_id;
+
+  @UI.lineItem: [{ position: 40 }]
+  @UI.identification: [{ position: 40 }]
+  room_type_id;
+
+  @UI.lineItem: [{ position: 50 }]
+  @UI.identification: [{ position: 50 }]
+  is_available;
+}
